@@ -1,0 +1,13 @@
+# 依赖包核心忽略
+node_modules/
+# 打包产物
+dist/
+# 自动导入配置文件
+.eslintrc-auto-import.json
+auto-imports.d.ts
+components.d.ts
+# 工具配置目录（.trae 及 .trae-* 前缀文件夹）
+.trae*/
+.claude/
+.vscode/
+.github/

@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"],
+      "@common/*": ["./src/genesis/*"]
+    },
+    "checkJs": false,
+    "jsx": "preserve",
+    "ignoreDeprecations":"6.0"
+  },
+  "exclude": ["node_modules", "dist"],
+  "include": ["src/**/*"]
+}
