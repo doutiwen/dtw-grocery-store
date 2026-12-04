@@ -9,11 +9,10 @@ export default defineConfig([
     extends: [
       eslint.configs.recommended,
       ...eslintPluginVue.configs['flat/recommended'],
+      // eslint-config-prettier 是配置而非插件，必须放在最后，用于关闭与格式化冲突的规则
+      eslintConfigPrettier,
       //'./.eslintrc-auto-import.json',
     ],
-    plugins: {
-      prettier: eslintConfigPrettier,
-    },
     languageOptions: {
       ecmaVersion: 2022,
       sourceType: 'module',
@@ -69,6 +68,9 @@ export default defineConfig([
       'vue/no-mutating-props': 0,
       'vue/no-unused-components': 0,
       'vue/singleline-html-element-content-newline': 'off',
+      // 该规则与 prettier 在 <pre> 等空白敏感标签上无法共存，已把相关 <pre> 改为 <div>，
+      // 因此显式重新开启（eslint-config-prettier 默认会把它关掉）
+      'vue/html-closing-bracket-newline': ['warn', { singleline: 'never', multiline: 'always' }],
       'vue/no-use-v-if-with-v-for': 'off',
     },
     ignores: ['node_modules/*', 'index.html'],

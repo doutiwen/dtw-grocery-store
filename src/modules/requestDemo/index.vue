@@ -33,12 +33,14 @@
             运行
           </el-button>
         </div>
-        <pre
+        <!-- 用 div 而非 <pre>：prettier 会把 <pre> 的闭合 > 换行，与 eslint 冲突 -->
+        <div
           v-if="results[item.key]"
           class="api_demo_output"
           :class="`is-${results[item.key].status}`"
-          >{{ results[item.key].text }}</pre
         >
+          {{ results[item.key].text }}
+        </div>
       </div>
     </el-card>
   </div>
